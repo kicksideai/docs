@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/kicksideai/docs/compare/v0.1.7...v0.1.8) (2026-11-29)
+
+
+### Documentation
+
+* refresh the generated module catalog ([#33](https://github.com/kicksideai/docs/issues/33)) ([e748ccd](https://github.com/kicksideai/docs/commit/e748ccd47b6391d039d97c48ee3eda356aab52c8))
+
 ## [0.1.7](https://github.com/kicksideai/docs/compare/v0.1.6...v0.1.7) (2026-11-20)
 
 
