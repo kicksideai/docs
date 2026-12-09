@@ -55,4 +55,10 @@ A worker receives `{thread_id, trace_context, worker_input_mode, cursor, project
 
 Call `component.set_meta` for derived display state. A returned `meta` field does not update public component metadata. Read endpoints query committed tables rather than running projections.
 
-When the writer needs acknowledgment, use `catch_up_projection` with the enclosing RFC3339 work deadline. Retention never prunes past the lowest retention pin or projection cursor; `retention.event_days` sets the age cutoff. A `component.<id>` notification tells the frontend to refetch state.
+Pass an append write token to `await_projection` for read-your-write coverage. To cover a sampled thread head, call `observe_projection` with `through = "head"`, then pass its token and thread ID to `await_projection`. Later appends leave the target fixed. Check `covered` before reading.
+
+The address is `thread_id`, `kind`, `projection_key`, and `cursor_key`. Both keys default to `"default"`. A write token requires `kind`. An observation token supplies its sealed address, so the wait can omit `kind` and both keys. `deadline` is an optional absolute RFC3339 instant such as `2026-12-05T18:30:00Z`. Core caps the wait at 30 seconds and at token expiry. A cursor that already covers the token answers immediately.
+
+Retryable `CONFLICT` with `details.reason = "cursor_changed"` means the observation's cursor reset or was replaced. Reobserve and repeat the read. `"cursor_inactive"` means a caller with READ sees an inactive cursor. Retry when the projection is active.
+
+Retention never prunes past the lowest retention pin or projection cursor; `retention.event_days` sets the age cutoff. A `component.<id>` notification tells the frontend to refetch state.
