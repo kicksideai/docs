@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.9](https://github.com/kicksideai/docs/compare/v0.1.8...v0.1.9) (2026-12-09)
+
+
+### Documentation
+
+* replace catch-up guidance with projection tokens ([#35](https://github.com/kicksideai/docs/issues/35)) ([7c6bef8](https://github.com/kicksideai/docs/commit/7c6bef858c60fe89809fef730e505bb662a73adb))
+
 ## [0.1.8](https://github.com/kicksideai/docs/compare/v0.1.7...v0.1.8) (2026-11-29)
 
 
