@@ -32,15 +32,14 @@ wippy run -c --profile quickstart
 
 ## Set up the workspace
 
-The first-login wizard has six steps:
+The first screen creates the administrator account. KickSide then opens the workspace with a **Finish setup** checklist. Every item is optional, each opens in place, and the checklist stays open until you choose **Finish setup**:
 
-1. **Name your workspace** sets the name shown in the header and login screen.
-2. **Add your logo** accepts a square image and selects sidebar or top-bar navigation.
-3. **Connect your AI model** configures a model provider and assigns model classes.
-4. **Pick your instruments** always includes the Knowledge base bundle and lets you add others or browse packages. It shows the combined package list and installs it before you continue.
-5. **Connect an external agent** configures access for an external client.
-6. **You're ready to go** completes setup.
+- **Workspace name** sets the name shown in the header and login screen.
+- **Logo and layout** accepts a square image and selects sidebar or top-bar navigation.
+- **AI model** configures a model provider and assigns model classes. Agents need a model to respond.
+- **Modules** lists what to add. **Connect your AI tool** (the MCP server) is preselected; other cards include **Read and search documents**, **Track team work**, **Automate repeat work**, **Investigate with sources**, **Manage customers and prospects**, **Send email from workflows**, and **Organize and plan a workspace**. Knowledge, Memory, Agents, inbox and automations, and Sign in with Google are always included.
+- **External agent** configures access for an external client.
 
-The logo, model, and external-agent steps offer **Skip for now**; the instrument step does not. Configure models later in **System → Models**, branding in **System → Appearance**, and packages in **System → Modules**. An administrator can reopen setup from Appearance.
+Change these choices later in **System → Models**, **System → Appearance** (name, logo, layout), and **System → Modules**.
 
 Continue with [your first agent](first-agent.md). For external services, see [connect a provider](first-connection.md); for additional features, see [install a module](first-module.md).
