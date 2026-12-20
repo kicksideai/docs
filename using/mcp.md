@@ -2,7 +2,7 @@
 
 KickSide exposes selected tools to external clients through the Model Context Protocol. This differs from connecting KickSide to an external MCP server.
 
-Install `kickside/mcp` from **System → Modules** to add the **MCP** page.
+The **MCP** page in the sidebar comes with the `kickside/mcp` module. Setup preselects it: in the **Finish setup** checklist, open **Modules** and keep **Connect your AI tool** selected. If it was left out, install `kickside/mcp` from **System → Modules**.
 
 Clients that support OAuth, such as claude.ai, connect with the endpoint URL shown on the MCP page and sign in through KickSide; they need no credential. Create a credential for a client without OAuth:
 
