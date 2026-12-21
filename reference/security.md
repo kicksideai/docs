@@ -208,10 +208,9 @@ for request/result schemas and operation-specific access checks.
 | [`kickside.connection.api:delete_connection.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/connection/src/api/_index.yaml) | `DELETE` | `/connections/{id}` | `kickside.connection:api_router` |
 | [`kickside.connection.api:update_connection.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/connection/src/api/_index.yaml) | `PUT` | `/connections/{id}` | `kickside.connection:api_router` |
 | [`kickside.connection.api:discover_resources.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/connection/src/api/_index.yaml) | `POST` | `/connections/{id}/discover_resources` | `kickside.connection:api_router` |
-| [`kickside.first-run.api:state.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/api/_index.yaml) | `GET` | `/first-run/state` | `kickside.first-run:api_router` |
-| [`kickside.first-run.api:checkpoint.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/api/_index.yaml) | `PUT` | `/first-run/checkpoint` | `kickside.first-run:api_router` |
-| [`kickside.first-run.api:checkpoint_clear.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/api/_index.yaml) | `DELETE` | `/first-run/checkpoint` | `kickside.first-run:api_router` |
-| [`kickside.first-run.instruments:recommendations.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/instruments/_index.yaml) | `POST` | `/first-run/recommendations` | `kickside.first-run:api_router` |
+| [`kickside.first-run.api:setup.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/api/_index.yaml) | `GET` | `/first-run/setup` | `kickside.first-run:api_router` |
+| [`kickside.first-run.api:finish.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/api/_index.yaml) | `POST` | `/first-run/finish` | `kickside.first-run:api_router` |
+| [`kickside.first-run.api:recommendations.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/first-run/src/api/_index.yaml) | `POST` | `/first-run/recommendations` | `kickside.first-run:api_router` |
 | [`kickside.hub.api:hub_auth_status.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/hub/src/api/_index.yaml) | `GET` | `/hub/auth` | `kickside.hub:api_router` |
 | [`kickside.hub.api:hub_auth_set.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/hub/src/api/_index.yaml) | `POST` | `/hub/auth` | `kickside.hub:api_router` |
 | [`kickside.hub.api:hub_auth_clear.endpoint`](https://github.com/kicksideai/kickside/blob/main/platform/hub/src/api/_index.yaml) | `DELETE` | `/hub/auth` | `kickside.hub:api_router` |
