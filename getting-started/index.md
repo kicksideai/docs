@@ -1,20 +1,28 @@
 # Install and sign in
 
-## Install Wippy
+## Install and start KickSide
 
-Install the Wippy CLI on Linux or macOS:
+On macOS and Linux, run this in a terminal:
 
 ```sh
-curl -fsSL https://hub.wippy.ai/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kicksideai/kickside/main/install.sh | bash
 ```
 
-The script installs to `~/.wippy/bin` and adds it to your shell profile. Open a new terminal and run `wippy version`.
+On Windows, run this in PowerShell:
 
-On Windows, download the executable from [Wippy releases](https://hub.wippy.ai/releases) and add its directory to `PATH`. The [Wippy installation guide](https://wippy.ai/en/start/installation/) lists platform requirements.
+```powershell
+irm https://raw.githubusercontent.com/kicksideai/kickside/main/install.ps1 | iex
+```
 
-## Start KickSide
+The command installs the Wippy runtime when it is missing, creates a `kickside` directory with an encryption key, and starts KickSide there. When the output says `KickSide is ready`, open `http://localhost:8085`. KickSide has no default login: the first screen creates your administrator account, and everything after it is the optional **Finish setup** checklist below.
 
-Create a directory for the installation and run the published application:
+KickSide runs while the terminal stays open. To start it again, run the same command from the same place; it finds the `kickside` directory and keeps your data.
+
+Keep that directory. It contains the resolved module lock, application database, durable SQLite registry history, uploads, and encryption key. PostgreSQL deployments configure the application connection and registry-history DSN separately; see the [application reference](https://github.com/kicksideai/kickside/blob/main/app/README.md#postgres).
+
+### Install step by step
+
+To run the steps yourself, install the [Wippy CLI](https://wippy.ai/en/start/installation/), open a new terminal, and start KickSide in an empty directory:
 
 ```sh
 mkdir kickside
@@ -22,9 +30,7 @@ cd kickside
 wippy run kickside/kickside -c --profile quickstart
 ```
 
-Open `http://localhost:8085`. A fresh quickstart installation creates `admin@kickside.local` with password `kickside-admin`. Sign in and change that password in **System → Users**. Bootstrap credentials apply only to the first boot; restarting with different bootstrap values does not reset an existing account.
-
-Keep the installation directory. It contains the resolved module lock, application database, durable SQLite registry history, uploads, and encryption key. PostgreSQL deployments configure the application connection and registry-history DSN separately; see the [application reference](https://github.com/kicksideai/kickside/blob/main/app/README.md#postgres). Restart from that directory:
+Start it again from that directory:
 
 ```sh
 wippy run -c --profile quickstart
@@ -32,15 +38,14 @@ wippy run -c --profile quickstart
 
 ## Set up the workspace
 
-The first-login wizard has six steps:
+The first screen creates the administrator account. KickSide then opens the workspace with a **Finish setup** checklist. Every item is optional, each opens in place, and the checklist stays open until you choose **Finish setup**:
 
-1. **Name your workspace** sets the name shown in the header and login screen.
-2. **Add your logo** accepts a square image and selects sidebar or top-bar navigation.
-3. **Connect your AI model** configures a model provider and assigns model classes.
-4. **Pick your instruments** always includes the Knowledge base bundle and lets you add others or browse packages. It shows the combined package list and installs it before you continue.
-5. **Connect an external agent** configures access for an external client.
-6. **You're ready to go** completes setup.
+- **Workspace name** sets the name shown in the header and login screen.
+- **Logo and layout** accepts a square image and selects sidebar or top-bar navigation.
+- **AI model** configures a model provider and assigns model classes. Agents need a model to respond.
+- **Modules** lists what to add. **Connect your AI tool** (the MCP server) is preselected; other cards include **Read and search documents**, **Track team work**, **Automate repeat work**, **Investigate with sources**, **Manage customers and prospects**, **Send email from workflows**, and **Organize and plan a workspace**. Knowledge, Memory, Agents, inbox and automations, and Sign in with Google are always included.
+- **External agent** configures access for an external client.
 
-The logo, model, and external-agent steps offer **Skip for now**; the instrument step does not. Configure models later in **System → Models**, branding in **System → Appearance**, and packages in **System → Modules**. An administrator can reopen setup from Appearance.
+Change these choices later in **System → Models**, **System → Appearance** (name, logo, layout), and **System → Modules**.
 
 Continue with [your first agent](first-agent.md). For external services, see [connect a provider](first-connection.md); for additional features, see [install a module](first-module.md).

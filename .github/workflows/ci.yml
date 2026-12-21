@@ -10,9 +10,15 @@ permissions:
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+
 jobs:
   module:
-    runs-on: ubuntu-24.04
+    runs-on: kickside-k3s
+    container:
+      image: ${{ vars.RUNNER_TOOLS_IMAGE }}
     timeout-minutes: 15
     env:
       PYTHONDONTWRITEBYTECODE: '1'

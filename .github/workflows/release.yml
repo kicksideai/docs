@@ -8,9 +8,15 @@ permissions: {}
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+
 jobs:
   release-please:
-    runs-on: ubuntu-24.04
+    runs-on: kickside-k3s
+    container:
+      image: ${{ vars.RUNNER_TOOLS_IMAGE }}
     timeout-minutes: 10
     permissions:
       contents: write
