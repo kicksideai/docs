@@ -1,20 +1,28 @@
 # Install and sign in
 
-## Install Wippy
+## Install and start KickSide
 
-Install the Wippy CLI on Linux or macOS:
+On macOS and Linux, run this in a terminal:
 
 ```sh
-curl -fsSL https://hub.wippy.ai/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kicksideai/kickside/main/install.sh | bash
 ```
 
-The script installs to `~/.wippy/bin` and adds it to your shell profile. Open a new terminal and run `wippy version`.
+On Windows, run this in PowerShell:
 
-On Windows, download the executable from [Wippy releases](https://hub.wippy.ai/releases) and add its directory to `PATH`. The [Wippy installation guide](https://wippy.ai/en/start/installation/) lists platform requirements.
+```powershell
+irm https://raw.githubusercontent.com/kicksideai/kickside/main/install.ps1 | iex
+```
 
-## Start KickSide
+The command installs the Wippy runtime when it is missing, creates a `kickside` directory with an encryption key, and starts KickSide there. When the output says `KickSide is ready`, open `http://localhost:8085`. KickSide has no default login: the first screen creates your administrator account, and everything after it is the optional **Finish setup** checklist below.
 
-Create a directory for the installation and run the published application:
+KickSide runs while the terminal stays open. To start it again, run the same command from the same place; it finds the `kickside` directory and keeps your data.
+
+Keep that directory. It contains the resolved module lock, application database, durable SQLite registry history, uploads, and encryption key. PostgreSQL deployments configure the application connection and registry-history DSN separately; see the [application reference](https://github.com/kicksideai/kickside/blob/main/app/README.md#postgres).
+
+### Install step by step
+
+To run the steps yourself, install the [Wippy CLI](https://wippy.ai/en/start/installation/), open a new terminal, and start KickSide in an empty directory:
 
 ```sh
 mkdir kickside
@@ -22,9 +30,7 @@ cd kickside
 wippy run kickside/kickside -c --profile quickstart
 ```
 
-Open `http://localhost:8085`. KickSide has no default login: the first screen creates your administrator account, and everything after it is the optional **Finish setup** checklist below.
-
-Keep the installation directory. It contains the resolved module lock, application database, durable SQLite registry history, uploads, and encryption key. PostgreSQL deployments configure the application connection and registry-history DSN separately; see the [application reference](https://github.com/kicksideai/kickside/blob/main/app/README.md#postgres). Restart from that directory:
+Start it again from that directory:
 
 ```sh
 wippy run -c --profile quickstart
