@@ -11,4 +11,4 @@ Start with installation and your first agent, then learn the features your works
 | [Building modules](building-modules/index.md) | Add a module through registry declarations and shared contracts |
 | [Reference](reference/index.md) | Look up packages, terminology, and access policies |
 
-These guides describe KickSide 0.2.104, Security 0.2.40, Core 0.3.70, Component 0.3.42, Connection 0.5.20, and Keeper 0.5.129. Optional modules add their own navigation, capabilities, and configuration. Access permissions also determine which controls appear.
+These guides describe the current release. **System → Modules** lists the versions your installation runs. Optional modules add their own navigation, capabilities, and configuration. Access permissions also determine which controls appear.

@@ -1,9 +1,9 @@
 # Security and endpoint access
 
-This reference follows the public source declarations for KickSide 0.2.102 and
-the modules in the [catalog](modules.md). Optional modules contribute their own
-policies and endpoints. Host requirements bind routers and groups at install
-time, so a source declaration is not a snapshot of one installation’s bindings.
+This reference follows the public source declarations of KickSide and the modules
+in the [catalog](modules.md). Optional modules contribute their own policies
+and endpoints. Host requirements bind routers and groups at install time, so a
+source declaration is not a snapshot of one installation’s bindings.
 
 ## Groups and authorization
 
