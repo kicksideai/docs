@@ -4,7 +4,9 @@ KickSide exposes selected tools to external clients through the Model Context Pr
 
 The **MCP** page in the sidebar comes with the `kickside/mcp` module. Setup preselects it: in the **Finish setup** checklist, open **Modules** and keep **Connect your AI tool** selected. If it was left out, install `kickside/mcp` from **System → Modules**.
 
-Clients that support OAuth, such as claude.ai, connect with the endpoint URL shown on the MCP page and sign in through KickSide; they need no credential. Create a credential for a client without OAuth:
+Clients that support OAuth, such as claude.ai, connect with the endpoint URL shown on the MCP page and sign in through KickSide; they need no credential. Because hosted web clients like claude.ai connect from the internet, they require KickSide to be reachable at a public HTTPS address — they cannot reach a KickSide instance running only on your own computer (`localhost`). For a local installation, connect with a client running on your machine or expose KickSide behind a public HTTPS address.
+
+Create a credential for a client without OAuth:
 
 1. Open **MCP** and choose **New credential**.
 2. Enter a label and optional expiry, add the components the credential may reach (an empty scope allows the whole account), and choose capabilities.
