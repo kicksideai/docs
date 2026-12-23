@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.10](https://github.com/kicksideai/docs/compare/v0.1.9...v0.1.10) (2026-12-23)
+
+
+### Documentation
+
+* describe setup, the Modules cards and the version stamp as the app ships them ([#38](https://github.com/kicksideai/docs/issues/38)) ([ce1beb6](https://github.com/kicksideai/docs/commit/ce1beb67414e3c6e7ec482b52b69c579f1fbc0f1))
+* install KickSide with one command per system ([#42](https://github.com/kicksideai/docs/issues/42)) ([31f3904](https://github.com/kicksideai/docs/commit/31f39047e6538c12d4a07908c3f78a47cfdff9fb))
+* list the first-run setup endpoints as the module declares them ([576044d](https://github.com/kicksideai/docs/commit/576044d5da167d8e6ba257d683e21231e4452271))
+* list the first-run setup endpoints in the security reference ([182453d](https://github.com/kicksideai/docs/commit/182453d3cda347b5abd25f6aeb2d11ec7247caa8))
+* list the first-run setup endpoints in the security reference ([59591b7](https://github.com/kicksideai/docs/commit/59591b7635a3533f99102b728c0279e1ea57c4dc))
+* **mcp:** note that claude.ai requires a public HTTPS address ([#48](https://github.com/kicksideai/docs/issues/48)) ([bd750f8](https://github.com/kicksideai/docs/commit/bd750f8eb4c80476d512efbb299d172c2f34b6b4))
+* the guides no longer name versions that go out of date ([#45](https://github.com/kicksideai/docs/issues/45)) ([5c74be5](https://github.com/kicksideai/docs/commit/5c74be56e9454fe0f21fc5ba4ba9a477fa26ee0e))
+* update the module catalog ([c0c4968](https://github.com/kicksideai/docs/commit/c0c49684a6f0886dd65f89f4c041ef7f063333c2))
+* update the module catalog ([d2e28b0](https://github.com/kicksideai/docs/commit/d2e28b0ec425adaf0278646431fb64ff1152b189))
+* what to do when an update does not finish ([#43](https://github.com/kicksideai/docs/issues/43)) ([2af76ae](https://github.com/kicksideai/docs/commit/2af76aebf13d39ddc44b4803f1f380d125a8334f))
+
 ## [0.1.9](https://github.com/kicksideai/docs/compare/v0.1.8...v0.1.9) (2026-12-09)
 
 
