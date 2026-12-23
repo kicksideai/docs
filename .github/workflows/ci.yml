@@ -16,9 +16,37 @@ defaults:
 
 jobs:
   module:
+    if: ${{ !startsWith(github.event_name, 'pull_request') || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: kickside-k3s
     container:
       image: ${{ vars.RUNNER_TOOLS_IMAGE }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: kicksideai/kickside
+          ref: main
+          path: kickside
+          persist-credentials: false
+      - uses: kicksideai/.github/actions/setup-wippy@5401fa65bed7d8648125957520e94206ed1ffd0b
+        with:
+          version: 0.3.66a
+          hub-url: https://hub.wippy.ai
+      - name: Resolve dependencies, lint, and test
+        working-directory: source
+        run: |
+          make -C module lockrefresh
+          make -C module lint test
+  module-fork:
+    name: module (fork)
+    if: ${{ startsWith(github.event_name, 'pull_request') && github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       PYTHONDONTWRITEBYTECODE: '1'
