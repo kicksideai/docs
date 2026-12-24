@@ -4,7 +4,7 @@ The authenticated router runs `token_auth` then `endpoint_firewall`. The firewal
 
 ## Module policies and groups
 
-A selectable module policy is a public `security.policy` with empty `groups`, title, surface, and `meta.intent: module_access`. It includes private companion policies for declared runtime capabilities. Module endpoint grants enumerate exact IDs.
+A selectable module policy is a public `security.policy` with empty `groups`, title, surface, and `meta.intent: module_access`. It includes private companion policies for declared runtime capabilities. Module endpoint grants enumerate exact IDs. Never use namespace wildcards (such as `<module>:*`) on internal functions or helper entries.
 
 The published `user_security_scope` requirement declares `meta.value_kind: security.scope` and defaults to `kickside.security.groups:members`. Retain its ID and existing targets; append new targets when adding a policy. An existing host binding takes precedence on update. Modules using the shared Contract member interface declare `meta.member_scope: kickside.contract.http:user_security_scope`.
 

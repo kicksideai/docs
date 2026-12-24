@@ -6,7 +6,9 @@ A capability in the agent editor is an `agent.trait` registry entry. It supplies
 
 A configured trait declares `meta.context_schema` and its configuration web component. The editor saves the values in `trait_contexts` keyed by the exact trait ID. The resolver validates this configuration before launch.
 
-A tool is a `function.lua` with `meta.type: tool`, input/output schemas, LLM alias and description, and a function entrypoint. Its imports and permitted runtime modules remain explicit. Use `kickside.agents:tools` for normalized, actor-visible discovery.
+A tool is a `function.lua` with `meta.type: tool`, `meta.public: true` (required for canonical public tool visibility), input/output schemas, LLM alias and description, `meta.mcp.required_scopes` (`state.read` for reads, `state.write` for mutations), and a function entrypoint. Its imports and permitted runtime modules remain explicit. Use `kickside.agents:tools` for normalized, actor-visible discovery, and declare `meta.type: mcp.preset` entries (for example `reader` vs `builder`/`writer`) to offer least-privilege MCP bundles.
+
+For reading documentation and team Wiki knowledge bases, prefer the built-in read-only traits: `kickside.docs.traits:docs_reader` (`ListDocs`, `ReadDoc`) and `kickside.kb10.traits:wiki_reader` (`ListWikiPages`, `ReadWikiPage`, `GetWikiLinks`).
 
 The resolver assembles the agent's prompt, model selection, configured traits, tools, and routing. Tools execute under the caller's actor and scope. A trait's configuration selects resources; it does not grant access to them.
 

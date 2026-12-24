@@ -62,3 +62,5 @@ The address is `thread_id`, `kind`, `projection_key`, and `cursor_key`. Both key
 Retryable `CONFLICT` with `details.reason = "cursor_changed"` means the observation's cursor reset or was replaced. Reobserve and repeat the read. `"cursor_inactive"` means a caller with READ sees an inactive cursor. Retry when the projection is active.
 
 Retention never prunes past the lowest retention pin or projection cursor; `retention.event_days` sets the age cutoff. A `component.<id>` notification tells the frontend to refetch state.
+
+Waiters and clients monitoring a remote `CONSISTENT` singleton (such as a projection cursor broker) must handle `process.event.EXIT`, `process.event.LINK_DOWN`, and `process.event.MONITOR_DOWN` by breaking and re-attaching immediately, and use bounded retry/backoff across transient Raft leader elections.

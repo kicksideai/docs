@@ -23,6 +23,8 @@ make lint typecheck build test
 
 Choose your own organization and package name when creating a real module. Initialization updates namespace, routes, SQL names, test identity, and bundle metadata together. It runs once; a later attempt with different identity values fails. The initial behavior remains the template's writable log example until you implement the domain.
 
+Start with the [Canonical module, component, and connection handbook](canonical-handbook.md) for the single-page engineering blueprint (layout, dual-engine SQL, clustering, ACLs, MCP/traits, Wiki tools, UI, connections, and release gates).
+
 ## Build path
 
 1. Read [discovery and addressing](discovery-addressing-and-context.md) and the [canonical model](canonical-model.md).

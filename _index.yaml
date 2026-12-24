@@ -57,6 +57,16 @@ entries:
       document_kind: guide
       status: stable
       content: file://building-modules/blocks-flows-workflows.md
+  - name: pages.building-modules.canonical-handbook
+    kind: registry.entry
+    meta:
+      type: wippy.documentation.page
+    data:
+      path: building-modules/canonical-handbook.md
+      title: Canonical module, component, and connection handbook
+      document_kind: guide
+      status: stable
+      content: file://building-modules/canonical-handbook.md
   - name: pages.building-modules.canonical-model
     kind: registry.entry
     meta:
@@ -585,6 +595,8 @@ entries:
           items:
             - title: Build a module
               document: kickside.docs:pages.building-modules.index
+            - title: Canonical module, component, and connection handbook
+              document: kickside.docs:pages.building-modules.canonical-handbook
             - title: Canonical model
               document: kickside.docs:pages.building-modules.canonical-model
             - title: Discovery, addressing, and context
