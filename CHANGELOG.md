@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.11](https://github.com/kicksideai/docs/compare/v0.1.10...v0.1.11) (2026-12-25)
+
+
+### Features
+
+* **docs:** add Node docs validator, kb10 wiki sync script, and guidelines ([#51](https://github.com/kicksideai/docs/issues/51)) ([925bab0](https://github.com/kicksideai/docs/commit/925bab014380af37eab9cb53828949acbb742f06))
+
+
+### Documentation
+
+* add canonical module, component, and connection handbook ([#49](https://github.com/kicksideai/docs/issues/49)) ([c41368e](https://github.com/kicksideai/docs/commit/c41368e63afda58f941635bbbda70d263498929d))
+
 ## [0.1.10](https://github.com/kicksideai/docs/compare/v0.1.9...v0.1.10) (2026-12-23)
 
 
