@@ -11,6 +11,8 @@ keywords: [kickside, documentation, agents]
 exclude:
   - "module/test/**"
   - "module/test:**"
+  - "scripts/**"
+  - "scripts:**"
   - ".wippy/**"
   - ".wippy:**"
   - "app:**"

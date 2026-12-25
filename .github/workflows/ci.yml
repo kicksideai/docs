@@ -34,10 +34,18 @@ jobs:
           ref: main
           path: kickside
           persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
       - uses: kicksideai/.github/actions/setup-wippy@5401fa65bed7d8648125957520e94206ed1ffd0b
         with:
           version: 0.3.66a
           hub-url: https://hub.wippy.ai
+      - name: Validate docs catalog, links, and maintenance scripts
+        working-directory: source
+        run: |
+          node scripts/validate-docs.mjs
+          node --test scripts/*.test.mjs
       - name: Resolve dependencies, lint, and test
         working-directory: source
         run: |
@@ -61,10 +69,18 @@ jobs:
           ref: main
           path: kickside
           persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
       - uses: kicksideai/.github/actions/setup-wippy@5401fa65bed7d8648125957520e94206ed1ffd0b
         with:
           version: 0.3.66a
           hub-url: https://hub.wippy.ai
+      - name: Validate docs catalog, links, and maintenance scripts
+        working-directory: source
+        run: |
+          node scripts/validate-docs.mjs
+          node --test scripts/*.test.mjs
       - name: Resolve dependencies, lint, and test
         working-directory: source
         run: |

@@ -26,3 +26,8 @@ counts and cursor paging; `ReadDoc` reads the Markdown at an exact page path.
 
 With Wippy installed, run `make -C module lockrefresh` to resolve dependencies,
 then `make -C module lint test` to validate the module and page catalog.
+
+With Node.js 22 installed, run `node scripts/validate-docs.mjs` and
+`node --test scripts/*.test.mjs` to validate `_index.yaml`, `[[Wiki]]` links,
+relative links, and README rules, or `node scripts/sync-wiki-kb.mjs --dry-run --offline`
+to preview syncing pages into a live `kb10` Wiki knowledge base via MCP.
